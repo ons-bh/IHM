@@ -86,23 +86,45 @@
                         <p class="text-sm font-medium text-gray-600" id="cvLabel">
                             Click to upload or drag and drop
                         </p>
-                        <p class="text-xs text-gray-400 mt-1">PDF, DOC or DOCX — Max 5MB</p>
+                        <p class="text-xs text-gray-400 mt-1">PDF, DOC or DOCX — Max 10MB</p>
                     </div>
                 </div>
 
                 {{-- Cover letter --}}
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Cover Letter <span class="text-red-500">*</span>
-                    </label>
-                    <textarea name="lettre_motivation" rows="6"
-                              placeholder="Write a brief cover letter explaining why you're a great fit for this role..."
-                              required
-                              class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm text-gray-700
-                                     placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2
-                                     focus:ring-primary/10 transition-all resize-none
-                                     @error('lettre_motivation') border-red-400 @enderror">{{ old('lettre_motivation') }}</textarea>
-                    <p class="text-xs text-gray-400 mt-1">Minimum 100 characters</p>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-sm font-semibold text-gray-700">
+                            Cover Letter <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex gap-4 text-xs">
+                            <button type="button" onclick="toggleLetterMode('text')" id="btnTextMode" class="text-primary font-bold">Write Text</button>
+                            <button type="button" onclick="toggleLetterMode('file')" id="btnFileMode" class="text-gray-400 hover:text-primary transition-colors">Upload File</button>
+                        </div>
+                    </div>
+
+                    <div id="letterTextSection">
+                        <textarea name="lettre_motivation" rows="6" id="letterTextarea"
+                                placeholder="Write a brief cover letter explaining why you're a great fit for this role..."
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm text-gray-700
+                                        placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2
+                                        focus:ring-primary/10 transition-all resize-none
+                                        @error('lettre_motivation') border-red-400 @enderror">{{ old('lettre_motivation') }}</textarea>
+                        <p class="text-xs text-gray-400 mt-1">Minimum 100 characters</p>
+                    </div>
+
+                    <div id="letterFileSection" class="hidden">
+                        <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center
+                                    hover:border-primary transition-colors cursor-pointer"
+                             onclick="document.getElementById('letterInput').click()">
+                            <input type="file" id="letterInput" name="lettre_motivation_file" accept=".pdf,.doc,.docx" class="hidden"
+                                   onchange="updateLetterFileName(this)">
+                            <i class="fas fa-file-alt text-2xl text-gray-300 mb-2"></i>
+                            <p class="text-sm font-medium text-gray-600" id="letterLabel">
+                                Click to upload motivation letter
+                            </p>
+                            <p class="text-xs text-gray-400 mt-1">PDF, DOC or DOCX — Max 10MB</p>
+                        </div>
+                    </div>
                 </div>
 
                 {{-- Actions --}}
@@ -132,6 +154,43 @@ function updateFileName(input) {
     if (input.files && input.files[0]) {
         label.textContent = input.files[0].name;
         label.classList.add('text-primary', 'font-semibold');
+    }
+}
+
+function updateLetterFileName(input) {
+    const label = document.getElementById('letterLabel');
+    if (input.files && input.files[0]) {
+        label.textContent = input.files[0].name;
+        label.classList.add('text-primary', 'font-semibold');
+    }
+}
+
+function toggleLetterMode(mode) {
+    const textSection = document.getElementById('letterTextSection');
+    const fileSection = document.getElementById('letterFileSection');
+    const btnText = document.getElementById('btnTextMode');
+    const btnFile = document.getElementById('btnFileMode');
+    const textarea = document.getElementById('letterTextarea');
+    const fileInput = document.getElementById('letterInput');
+
+    if (mode === 'text') {
+        textSection.classList.remove('hidden');
+        fileSection.classList.add('hidden');
+        btnText.classList.add('text-primary', 'font-bold');
+        btnText.classList.remove('text-gray-400');
+        btnFile.classList.remove('text-primary', 'font-bold');
+        btnFile.classList.add('text-gray-400');
+        textarea.required = true;
+        fileInput.required = false;
+    } else {
+        textSection.classList.add('hidden');
+        fileSection.classList.remove('hidden');
+        btnFile.classList.add('text-primary', 'font-bold');
+        btnFile.classList.remove('text-gray-400');
+        btnText.classList.remove('text-primary', 'font-bold');
+        btnText.classList.add('text-gray-400');
+        textarea.required = false;
+        fileInput.required = true;
     }
 }
 // Drag & drop

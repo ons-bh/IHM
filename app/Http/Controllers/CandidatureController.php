@@ -33,6 +33,27 @@ class CandidatureController extends Controller
     }
 
     /**
+     * Liste des candidatures reçues par le recruteur connecté.
+     */
+    public function recruiterIndex(): View
+    {
+        $candidatures = Candidature::whereHas('offre', function ($query) {
+                $query->where('user_id', Auth::id());
+            })
+            ->with([
+                'candidat',
+                'offre',
+                'offre.categorie',
+                'offre.specialite',
+                'dernierEntretien',
+            ])
+            ->latest()
+            ->paginate(10);
+
+        return view('recruteur.candidatures.index', compact('candidatures'));
+    }
+
+    /**
      * Formulaire de candidature pour une offre.
      */
     public function create(Offre $offre): View|RedirectResponse
@@ -85,14 +106,14 @@ class CandidatureController extends Controller
         }
 
         $request->validate([
-            'lettre_motivation' => ['required', 'string', 'min:100'],
-            // ✅ CV requis sauf si l'utilisateur coche "utiliser mon CV de profil"
-            'cv'                => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
-            'use_profile_cv'    => ['nullable', 'boolean'],
+            'lettre_motivation'      => ['nullable', 'string', 'min:100'],
+            'lettre_motivation_file' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
+            // ✅ CV max 10MB
+            'cv'                     => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
+            'use_profile_cv'         => ['nullable', 'boolean'],
         ]);
 
         $cvPath = null;
-
         if ($request->hasFile('cv')) {
             $cvPath = $request->file('cv')->store('cvs', 'public');
         } elseif ($request->boolean('use_profile_cv') && Auth::user()->profileCandidat?->cv_path) {
@@ -105,11 +126,23 @@ class CandidatureController extends Controller
                 ->withInput();
         }
 
+        $lettreMotivation = $request->lettre_motivation;
+        // Si un fichier est uploadé pour la lettre de motivation, on stocke son chemin
+        if ($request->hasFile('lettre_motivation_file')) {
+            $lettreMotivation = 'FILE:' . $request->file('lettre_motivation_file')->store('lettres_motivation', 'public');
+        }
+
+        if (!$lettreMotivation && !$request->hasFile('lettre_motivation_file')) {
+            return back()
+                ->withErrors(['lettre_motivation' => 'Veuillez saisir une lettre de motivation ou uploader un fichier.'])
+                ->withInput();
+        }
+
         Candidature::create([
             'user_id'           => Auth::id(),
             'offre_id'          => $offre->id,
             'cv_path'           => $cvPath,
-            'lettre_motivation' => $request->lettre_motivation,
+            'lettre_motivation' => $lettreMotivation,
             'statut'            => 'en_attente',
             'date_soumission'   => now(),
         ]);
@@ -144,6 +177,45 @@ class CandidatureController extends Controller
         }
 
         return view('candidatures.show', compact('candidature'));
+    }
+
+    /**
+     * Accept a candidate's application.
+     */
+    public function accept(Candidature $candidature): RedirectResponse
+    {
+        if ($candidature->offre->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $candidature->update(['statut' => 'accepte']);
+        return back()->with('success', 'Candidature acceptée avec succès.');
+    }
+
+    /**
+     * Reject a candidate's application.
+     */
+    public function reject(Candidature $candidature): RedirectResponse
+    {
+        if ($candidature->offre->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $candidature->update(['statut' => 'refuse']);
+        return back()->with('success', 'Candidature rejetée.');
+    }
+
+    /**
+     * Block a candidate's application.
+     */
+    public function block(Candidature $candidature): RedirectResponse
+    {
+        if ($candidature->offre->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $candidature->update(['statut' => 'bloque']);
+        return back()->with('success', 'Candidature bloquée.');
     }
 
     /**

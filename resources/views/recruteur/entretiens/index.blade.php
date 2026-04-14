@@ -1,17 +1,88 @@
 @extends('layouts.app')
 
-@section('title', 'Entretiens — Coming Soon')
+@section('title', 'My Interviews — Job Portal')
 
 @section('content')
 <div class="flex min-h-screen bg-gray-50">
     @include('recruteur.partials.sidebar')
-    <main class="flex-1 p-8">
-        <div class="bg-white p-12 rounded-2xl shadow-sm border border-gray-100 text-center">
-            <i class="fas fa-calendar-check text-primary text-5xl mb-6"></i>
-            <h1 class="text-2xl font-bold text-gray-900 mb-2">Interviews</h1>
-            <p class="text-gray-500">Schedule and manage candidate interviews here.</p>
-            <a href="{{ route('recruteur.dashboard') }}" class="inline-block mt-6 bg-primary text-white px-6 py-2 rounded-lg">Back to Dashboard</a>
+    <main class="flex-1 p-6 lg:p-8">
+        
+        <div class="mb-8">
+            <h1 class="text-2xl font-bold text-gray-900">My Interviews</h1>
+            <p class="text-gray-500 text-sm mt-0.5">Manage your scheduled interviews with candidates.</p>
         </div>
+
+        @if(session('success'))
+            <div class="mb-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl flex items-center gap-3">
+                <i class="fas fa-check-circle"></i>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 border-b border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900">All Interviews ({{ $entretiens->total() }})</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Candidate</th>
+                            <th class="px-6 py-4 font-semibold">Job Offer</th>
+                            <th class="px-6 py-4 font-semibold">Date & Time</th>
+                            <th class="px-6 py-4 font-semibold">Type</th>
+                            <th class="px-6 py-4 font-semibold">Location</th>
+                            <th class="px-6 py-4 font-semibold">Status</th>
+                            <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @forelse($entretiens as $entretien)
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <div class="font-medium text-gray-900">{{ $entretien->candidature->candidat->name }}</div>
+                                    <div class="text-xs text-gray-500">{{ $entretien->candidature->candidat->email }}</div>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    <a href="{{ route('recruteur.offres.show', $entretien->candidature->offre) }}" class="text-primary hover:underline">
+                                        {{ $entretien->candidature->offre->titre }}
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    {{ $entretien->date_entretien ? $entretien->date_entretien->format('d M Y H:i') : 'N/A' }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">{{ $entretien->type ?? 'N/A' }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-500">{{ $entretien->lieu ?? 'N/A' }}</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 text-xs font-semibold rounded-full {{ $entretien->badge_classe }}">
+                                        {{ $entretien->statut_label }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right space-x-2">
+                                    <a href="{{ route('recruteur.entretiens.show', $entretien) }}" class="text-primary hover:text-primary-dark text-sm font-medium">View</a>
+                                    <a href="{{ route('recruteur.entretiens.edit', $entretien) }}" class="text-blue-500 hover:text-blue-700 text-sm font-medium">Edit</a>
+                                    <form action="{{ route('recruteur.entretiens.destroy', $entretien) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to cancel this interview?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-500 hover:text-red-700 text-sm font-medium">Cancel</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                                    No interviews scheduled yet.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-6">
+                {{ $entretiens->links() }}
+            </div>
+        </div>
+
     </main>
 </div>
 @endsection

@@ -7,6 +7,8 @@ use App\Http\Controllers\CandidatureController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\EntretienController;
+use App\Http\Controllers\OffreController;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,10 +52,13 @@ Route::middleware(['auth', 'role:recruteur'])->prefix('recruteur')->name('recrut
         return view('recruteur.dashboard', compact('stats', 'offresRecentes', 'candidaturesRecentes'));
     })->name('dashboard');
 
-    Route::get('/offres', function () {
-        $offres = auth()->user()->offres()->with(['categorie','specialite','candidatures'])->latest()->paginate(10);
-        return view('recruteur.offres.index', compact('offres'));
-    })->name('offres');
+    Route::get('/offres', [OffreController::class, 'index'])->name('offres');
+    Route::get('/offres/create', [OffreController::class, 'create'])->name('offres.create');
+    Route::post('/offres', [OffreController::class, 'store'])->name('offres.store');
+    Route::get('/offres/{offre}', [OffreController::class, 'show'])->name('offres.show');
+    Route::get('/offres/{offre}/edit', [OffreController::class, 'edit'])->name('offres.edit');
+    Route::put('/offres/{offre}', [OffreController::class, 'update'])->name('offres.update');
+    Route::delete('/offres/{offre}', [OffreController::class, 'destroy'])->name('offres.destroy');
 
     Route::get('/profile', function () {
         $profile = auth()->user()->recruteur;
@@ -85,10 +90,18 @@ Route::middleware(['auth', 'role:recruteur'])->prefix('recruteur')->name('recrut
 
         return back()->with('success', 'Company profile updated successfully.');
     })->name('profile.update');
-
-    Route::get('/offres/create', fn() => view('recruteur.offres.create'))->name('offres.create');
-    Route::get('/candidatures', fn() => view('recruteur.candidatures.index'))->name('candidatures');
-    Route::get('/entretiens', fn() => view('recruteur.entretiens.index'))->name('entretiens');
+    Route::get('/candidatures', [CandidatureController::class, 'recruiterIndex'])->name('candidatures');
+    Route::get('/candidatures/{candidature}', [CandidatureController::class, 'show'])->name('candidatures.show');
+    Route::post('/candidatures/{candidature}/accept', [CandidatureController::class, 'accept'])->name('candidatures.accept');
+    Route::post('/candidatures/{candidature}/reject', [CandidatureController::class, 'reject'])->name('candidatures.reject');
+    Route::post('/candidatures/{candidature}/block', [CandidatureController::class, 'block'])->name('candidatures.block');
+    Route::get('/entretiens', [EntretienController::class, 'recruiterIndex'])->name('entretiens');
+    Route::get('/candidatures/{candidature}/entretiens/create', [EntretienController::class, 'create'])->name('entretiens.create');
+    Route::post('/candidatures/{candidature}/entretiens', [EntretienController::class, 'store'])->name('entretiens.store');
+    Route::get('/entretiens/{entretien}', [EntretienController::class, 'show'])->name('entretiens.show');
+    Route::get('/entretiens/{entretien}/edit', [EntretienController::class, 'edit'])->name('entretiens.edit');
+    Route::put('/entretiens/{entretien}', [EntretienController::class, 'update'])->name('entretiens.update');
+    Route::delete('/entretiens/{entretien}', [EntretienController::class, 'destroy'])->name('entretiens.destroy');
 });
 
 /*
@@ -183,7 +196,7 @@ Route::middleware(['auth'])->prefix('candidat')->name('candidat.')->group(functi
             'ville'        => 'nullable|string|max:100',
             'linkedin'     => 'nullable|url|max:255',
             'bio'          => 'nullable|string|max:1000',
-            'cv'           => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+            'cv'           => 'nullable|file|mimes:pdf,doc,docx|max:10240',
             'photo'        => 'nullable|image|max:2048',
         ]);
 
@@ -214,6 +227,10 @@ Route::middleware(['auth'])->prefix('candidat')->name('candidat.')->group(functi
     Route::get('/applications', [CandidatureController::class, 'index'])->name('candidatures');
     Route::get('/applications/{candidature}', [CandidatureController::class, 'show'])->name('candidature.show');
     Route::delete('/applications/{candidature}', [CandidatureController::class, 'destroy'])->name('candidature.destroy');
+
+    // Entretiens
+    Route::get('/entretiens', [EntretienController::class, 'candidateIndex'])->name('entretiens');
+    Route::get('/entretiens/{entretien}', [EntretienController::class, 'show'])->name('entretiens.show');
 });
 
 // Apply to a job (candidat only)
