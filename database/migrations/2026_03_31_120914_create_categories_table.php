@@ -14,9 +14,6 @@ return new class extends Migration
        Schema::create('categories', function (Blueprint $table) {
     $table->id();
     $table->string('nom');
-    $table->string('slug')->unique();
-    $table->string('icone')->nullable();
-    $table->integer('ordre')->default(0);
     $table->timestamps();
 });
     }

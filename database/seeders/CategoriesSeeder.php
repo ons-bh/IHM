@@ -14,9 +14,8 @@ class CategoriesSeeder extends Seeder
         $data = [
     [
         'nom'   => 'Informatique',
-        'slug'  => 'informatique',
-        'icone' => 'fas fa-laptop-code',
-        'ordre' => 1,
+      
+ 
         'specialites' => [
             'Développement Web',
             'Développement Mobile',

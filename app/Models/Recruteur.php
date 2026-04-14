@@ -20,6 +20,8 @@ class Recruteur extends Model
     protected $fillable = [
         'user_id',
         'raison_sociale',
+        'poste',
+        'specialite',
         'matricule_fiscal',
         'secteur_activite',
         'description_entreprise',

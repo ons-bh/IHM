@@ -15,7 +15,6 @@ return new class extends Migration
     $table->id();
     $table->foreignId('categorie_id')->constrained()->onDelete('cascade');
     $table->string('nom');
-    $table->string('slug')->unique();
     $table->timestamps();
 });
     }

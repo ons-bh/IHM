@@ -18,14 +18,13 @@ return new class extends Migration
     $table->foreignId('specialite_id')->nullable()->constrained();
     $table->string('titre');
     $table->text('description');
-    $table->text('exigences')->nullable();
     $table->enum('type_contrat', ['CDI', 'CDD', 'Stage', 'Freelance', 'Alternance']);
     $table->string('niveau_etude')->nullable();
     $table->string('experience_requise')->nullable();
     $table->string('localisation');
     $table->decimal('salaire_min', 10, 2)->nullable();
     $table->decimal('salaire_max', 10, 2)->nullable();
-    $table->json('tags')->nullable(); // ["laravel","php","mysql"]
+   
     $table->enum('statut', ['active', 'archivee', 'expiree', 'en_attente_approbation'])->default('active');
     $table->date('date_expiration');
     $table->integer('vues')->default(0);
@@ -33,7 +32,7 @@ return new class extends Migration
  
     $table->index(['statut', 'date_expiration']);
     $table->index('categorie_id');
-    $table->fullText(['titre', 'description']); // recherche full-text
+    // $table->fullText(['titre', 'description']); // recherche full-text
 });
     }
 

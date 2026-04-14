@@ -31,7 +31,7 @@ class HomeController extends Controller
                     $q->where('statut', 'active')
                       ->where('date_expiration', '>=', now()),
             ])
-            ->ordonnes()
+          
             ->get();
 
         // Statistiques globales pour le hero

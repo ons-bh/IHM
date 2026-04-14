@@ -12,18 +12,11 @@ class Categorie extends Model
     use HasFactory;
 
     protected $fillable = [
-        'nom',
-        'slug',
-        'icone',
-        'ordre',
+        'nom',   
+      
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'ordre' => 'integer',
-        ];
-    }
+
 
     // ── Relations ──────────────────────────────────────────────────────
 
@@ -43,21 +36,5 @@ class Categorie extends Model
         return $this->hasMany(Offre::class);
     }
 
-    // ── Accessors ──────────────────────────────────────────────────────
 
-    // Nombre d'offres actives dans cette catégorie
-    // Usage : $categorie->nombre_offres
-    // public function getNombreOffresAttribute(): int
-    // {
-    //     return $this->offres()->where('statut', 'active')->count();
-    // }
-
-    // ── Scopes ────────────────────────────────────────────────────────
-
-    // Retourne les catégories triées par ordre d'affichage
-    // Usage : Categorie::ordonnes()->get()
-    public function scopeOrdonnes($query)
-    {
-        return $query->orderBy('ordre');
-    }
 }

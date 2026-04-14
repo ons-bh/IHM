@@ -15,6 +15,8 @@ return new class extends Migration
     $table->id();
     $table->foreignId('user_id')->constrained()->onDelete('cascade');
     $table->string('raison_sociale');
+    $table->string('poste')->nullable(); // poste de la personne qui gère le compte
+    $table->string('specialite')->nullable(); // domaine d'activité
     $table->string('matricule_fiscal')->unique();
     $table->string('secteur_activite')->nullable();
     $table->text('description_entreprise')->nullable();

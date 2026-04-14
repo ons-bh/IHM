@@ -14,7 +14,7 @@ class Specialite extends Model
     protected $fillable = [
         'categorie_id',
         'nom',
-        'slug',
+       
     ];
 
     // ── Relations ──────────────────────────────────────────────────────

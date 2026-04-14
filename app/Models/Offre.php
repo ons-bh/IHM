@@ -19,14 +19,13 @@ class Offre extends Model
         'specialite_id',
         'titre',
         'description',
-        'exigences',
+      
         'type_contrat',
         'niveau_etude',
         'experience_requise',
         'localisation',
         'salaire_min',
         'salaire_max',
-        'tags',
         'statut',
         'date_expiration',
         'vues',
@@ -92,11 +91,14 @@ class Offre extends Model
         return $query->where('localisation', 'like', '%' . $ville . '%');
     }
 
-    // Recherche full-text sur titre + description
+    // Recherche simple titre + description (SQLite compatible)
     // Usage : Offre::actives()->recherche('développeur Laravel')->get()
     public function scopeRecherche($query, string $terme)
     {
-        return $query->whereFullText(['titre', 'description'], $terme);
+        return $query->where(function($q) use ($terme) {
+            $q->where('titre', 'like', '%' . $terme . '%')
+              ->orWhere('description', 'like', '%' . $terme . '%');
+        });
     }
 
     // ── Accessors & Helpers ───────────────────────────────────────────

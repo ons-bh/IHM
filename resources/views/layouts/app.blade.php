@@ -90,30 +90,71 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#"
-                       class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
+                    <a href="{{ route('about') }}"
+                       class="text-sm font-medium transition-colors
+                              {{ request()->routeIs('about') ? 'nav-active' : 'text-gray-600 hover:text-primary' }}">
                         About Us
                     </a>
                 </li>
                 <li>
-                    <a href="#"
-                       class="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
+                    <a href="{{ route('contact') }}"
+                       class="text-sm font-medium transition-colors
+                              {{ request()->routeIs('contact') ? 'nav-active' : 'text-gray-600 hover:text-primary' }}">
                         Contact Us
                     </a>
                 </li>
             </ul>
 
-            {{-- Boutons auth --}}
+            {{-- Boutons auth / Profile --}}
             <div class="flex items-center gap-3">
-                <a href="{{ route('login') }}"
-                   class="text-sm font-medium text-gray-600 hover:text-primary transition-colors px-3 py-2">
-                    Login
-                </a>
-                <a href="{{ route('register') }}"
-                   class="text-sm font-semibold bg-primary text-white px-5 py-2 rounded-lg
-                          hover:bg-primary-dark transition-colors">
-                    Register
-                </a>
+                @auth
+                    {{-- User Dropdown / Profile --}}
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-primary transition-colors py-2">
+                            <div class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center font-bold">
+                                {{ substr(auth()->user()->name, 0, 1) }}
+                            </div>
+                            <span>{{ auth()->user()->name }}</span>
+                            <i class="fas fa-chevron-down text-[10px] text-gray-400 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        
+                        {{-- Dropdown Menu --}}
+                        <div class="absolute right-0 mt-0 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-2 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all z-50">
+                            @if(auth()->user()->isAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary">
+                                    <i class="fas fa-chart-line mr-2"></i> Dashboard
+                                </a>
+                            @elseif(auth()->user()->isRecruteur())
+                                <a href="{{ route('recruteur.dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary">
+                                    <i class="fas fa-briefcase mr-2"></i> Dashboard
+                                </a>
+                            @else
+                                <a href="{{ route('candidat.profile') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary">
+                                    <i class="fas fa-user-circle mr-2"></i> My Profile
+                                </a>
+                            @endif
+                            
+                            <hr class="my-1 border-gray-50">
+                            
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ route('login') }}"
+                       class="text-sm font-medium text-gray-600 hover:text-primary transition-colors px-3 py-2">
+                        Login
+                    </a>
+                    <a href="{{ route('register') }}"
+                       class="text-sm font-semibold bg-primary text-white px-5 py-2 rounded-lg
+                              hover:bg-primary-dark transition-colors">
+                        Register
+                    </a>
+                @endauth
             </div>
 
         </div>
