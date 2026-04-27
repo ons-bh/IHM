@@ -106,8 +106,8 @@
                                 </a>
                             </div>
                         @endif
-                        <input type="file" name="cv" class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-light file:text-primary hover:file:bg-primary hover:file:text-white transition-all">
-                        <p class="text-[10px] text-gray-400 mt-1">Max 10MB (PDF, DOC, DOCX)</p>
+                        <input type="file" name="cv" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-light file:text-primary hover:file:bg-primary hover:file:text-white transition-all">
+                        <p class="text-[10px] text-gray-400 mt-1">Max 20MB (PDF, DOC, DOCX, Image)</p>
                     </div>
                 </div>
             </div>

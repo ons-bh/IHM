@@ -1,7 +1,7 @@
-<aside class="hidden lg:flex flex-col w-64 bg-white border-r border-gray-100 shadow-sm flex-shrink-0">
+<aside class="hidden lg:flex flex-col w-64 bg-gray-100 border-r border-gray-200 flex-shrink-0">
 
     {{-- Logo / Entreprise --}}
-    <div class="p-5 border-b border-gray-100">
+    <div class="p-5 border-b border-gray-300">
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg overflow-hidden bg-primary-light flex items-center
                         justify-center border border-primary/20 flex-shrink-0">
@@ -38,14 +38,14 @@
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
                       {{ request()->routeIs($item['route'])
                          ? 'bg-primary text-white font-medium'
-                         : 'text-gray-600 hover:bg-gray-100 hover:text-primary' }}">
+                         : 'text-gray-600 hover:bg-gray-200 hover:text-primary' }}">
                 <i class="{{ $item['icon'] }} w-4 text-center"></i>
                 {{ $item['label'] }}
             </a>
         @endforeach
     </nav>
 
-    <div class="p-4 border-t border-gray-100">
+    <div class="p-4 border-t border-gray-300">
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit"

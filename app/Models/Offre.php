@@ -19,7 +19,7 @@ class Offre extends Model
         'specialite_id',
         'titre',
         'description',
-      
+        'exigences',
         'type_contrat',
         'niveau_etude',
         'experience_requise',

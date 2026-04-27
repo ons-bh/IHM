@@ -3,7 +3,7 @@
 
 @section('auth-content')
 
-<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+<div class="bg-gray-100 rounded-2xl shadow-sm border border-gray-100 p-8">
 
     {{-- Header --}}
     <div class="mb-6">
@@ -49,7 +49,7 @@
             <div class="relative">
                 <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
                 <input type="text" name="name" value="{{ old('name') }}"
-                       placeholder="John Doe"
+                       placeholder="your full name"
                        required autofocus
                        class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl text-sm text-gray-700
                               placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2
@@ -63,7 +63,7 @@
             <div class="relative">
                 <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
                 <input type="email" name="email" value="{{ old('email') }}"
-                       placeholder="you@example.com"
+                       placeholder="your email address"
                        required
                        class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl text-sm text-gray-700
                               placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2
@@ -163,7 +163,7 @@
     <div class="relative my-5">
         <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-100"></div></div>
         <div class="relative flex justify-center">
-            <span class="bg-white px-4 text-xs text-gray-400">Already have an account?</span>
+            <span class="bg-gray-100 px-4 text-xs text-gray-400">Already have an account?</span>
         </div>
     </div>
 

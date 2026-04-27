@@ -196,7 +196,7 @@ Route::middleware(['auth'])->prefix('candidat')->name('candidat.')->group(functi
             'ville'        => 'nullable|string|max:100',
             'linkedin'     => 'nullable|url|max:255',
             'bio'          => 'nullable|string|max:1000',
-            'cv'           => 'nullable|file|mimes:pdf,doc,docx|max:10240',
+            'cv'           => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:20480',
             'photo'        => 'nullable|image|max:2048',
         ]);
 

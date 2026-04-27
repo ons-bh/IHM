@@ -3,7 +3,7 @@
 @section('title', 'My Job Offers — Job Portal')
 
 @section('content')
-<div class="flex min-h-screen bg-gray-50">
+<div class="flex min-h-screen bg-gray-100">
     @include('recruteur.partials.sidebar')
     <main class="flex-1 p-6 lg:p-8">
         
@@ -62,14 +62,28 @@
                                 </td>
                                 <td class="px-6 py-4 text-sm text-gray-500">{{ $offre->candidatures_count }}</td>
                                 <td class="px-6 py-4 text-sm text-gray-500">{{ $offre->vues }}</td>
-                                <td class="px-6 py-4 text-right space-x-2">
-                                    <a href="{{ route('recruteur.offres.show', $offre) }}" class="text-primary hover:text-primary-dark text-sm font-medium">View</a>
-                                    <a href="{{ route('recruteur.offres.edit', $offre) }}" class="text-blue-500 hover:text-blue-700 text-sm font-medium">Edit</a>
-                                    <form action="{{ route('recruteur.offres.destroy', $offre) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this offer?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-500 hover:text-red-700 text-sm font-medium">Delete</button>
-                                    </form>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="{{ route('recruteur.offres.show', $offre) }}" 
+                                           class="w-9 h-9 flex items-center justify-center bg-blue-50 text-primary rounded-lg hover:bg-primary hover:text-white transition-all"
+                                           title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{{ route('recruteur.offres.edit', $offre) }}" 
+                                           class="w-9 h-9 flex items-center justify-center bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-500 hover:text-white transition-all"
+                                           title="Edit Offer">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('recruteur.offres.destroy', $offre) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this offer?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" 
+                                                    class="w-9 h-9 flex items-center justify-center bg-red-50 text-red-600 rounded-lg hover:bg-red-500 hover:text-white transition-all"
+                                                    title="Delete Offer">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

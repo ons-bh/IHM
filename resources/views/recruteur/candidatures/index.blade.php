@@ -3,7 +3,7 @@
 @section('title', 'Received Applications — Job Portal')
 
 @section('content')
-<div class="flex min-h-screen bg-gray-50">
+<div class="flex min-h-screen bg-gray-100">
     @include('recruteur.partials.sidebar')
     <main class="flex-1 p-6 lg:p-8">
         
@@ -52,9 +52,14 @@
                                         {{ $candidature->statut_label }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-right space-x-2">
-                                    <a href="{{ route('recruteur.candidatures.show', $candidature) }}" class="text-primary hover:text-primary-dark text-sm font-medium">View</a>
-                                    {{-- Actions for recruiter (accept/reject/schedule interview) will go here --}}
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="{{ route('recruteur.candidatures.show', $candidature) }}" 
+                                           class="w-9 h-9 flex items-center justify-center bg-blue-50 text-primary rounded-lg hover:bg-primary hover:text-white transition-all"
+                                           title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

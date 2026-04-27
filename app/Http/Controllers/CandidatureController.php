@@ -106,10 +106,8 @@ class CandidatureController extends Controller
         }
 
         $request->validate([
-            'lettre_motivation'      => ['nullable', 'string', 'min:100'],
-            'lettre_motivation_file' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
-            // ✅ CV max 10MB
-            'cv'                     => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
+            'lettre_motivation_file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:20480'],
+            'cv'                     => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:20480'],
             'use_profile_cv'         => ['nullable', 'boolean'],
         ]);
 
@@ -126,17 +124,8 @@ class CandidatureController extends Controller
                 ->withInput();
         }
 
-        $lettreMotivation = $request->lettre_motivation;
-        // Si un fichier est uploadé pour la lettre de motivation, on stocke son chemin
-        if ($request->hasFile('lettre_motivation_file')) {
-            $lettreMotivation = 'FILE:' . $request->file('lettre_motivation_file')->store('lettres_motivation', 'public');
-        }
-
-        if (!$lettreMotivation && !$request->hasFile('lettre_motivation_file')) {
-            return back()
-                ->withErrors(['lettre_motivation' => 'Veuillez saisir une lettre de motivation ou uploader un fichier.'])
-                ->withInput();
-        }
+        // La lettre de motivation est désormais obligatoirement un fichier
+        $lettreMotivation = 'FILE:' . $request->file('lettre_motivation_file')->store('lettres_motivation', 'public');
 
         Candidature::create([
             'user_id'           => Auth::id(),

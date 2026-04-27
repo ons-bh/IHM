@@ -13,11 +13,11 @@
             theme: {
                 extend: {
                     colors: {
-                        // Couleur principale tirée du template Figma
+                        // Couleur principale mise à jour (Bleu lisible et professionnel)
                         primary: {
-                            DEFAULT: '#1B7A6B',
-                            dark:    '#145e54',
-                            light:   '#e8f5f3',
+                            DEFAULT: '#00008B',
+                            dark:    '#00006B',
+                            light:   '#E6E6FA',
                         }
                     },
                     fontFamily: {
@@ -41,65 +41,62 @@
 
         /* Active nav link underline */
         .nav-active {
-            color: #1B7A6B;
-            border-bottom: 2px solid #1B7A6B;
+            color: #00008B;
+            border-bottom: 2px solid #00008B;
             padding-bottom: 2px;
         }
 
         /* Hero dark gradient background */
         .hero-gradient {
-            background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0f2e3a 100%);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
         }
 
         /* Smooth hover on cards */
-        .job-card:hover  { box-shadow: 0 4px 20px rgba(27,122,107,0.12); }
-        .cat-card:hover  { border-color: #1B7A6B; }
+        .job-card:hover  { box-shadow: 0 4px 20px rgba(0,0,139,0.12); }
+        .cat-card:hover  { border-color: #00008B; }
     </style>
 
     @yield('styles')
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased">
+<body class="bg-gray-100 text-gray-800 antialiased">
 
 {{-- ═══════════════════════════════════════ NAVBAR ═══════════════════ --}}
-<nav class="bg-white shadow-sm sticky top-0 z-50">
+<nav class="bg-gray-100 shadow-sm sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
 
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex items-center gap-2 flex-shrink-0">
-                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                    <i class="fas fa-briefcase text-white text-xs"></i>
-                </div>
-                <span class="font-bold text-gray-900 text-base">Job Portal</span>
+                <x-application-logo />
             </a>
 
             {{-- Liens de navigation --}}
             <ul class="hidden md:flex items-center gap-8">
                 <li>
                     <a href="{{ route('home') }}"
-                       class="text-sm font-medium transition-colors
-                              {{ request()->routeIs('home') ? 'nav-active' : 'text-gray-600 hover:text-primary' }}">
+                       class="text-sm font-bold transition-colors uppercase tracking-widest
+                              {{ request()->routeIs('home') ? 'nav-active' : 'text-gray-500 hover:text-primary' }}">
                         Home
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('jobs.index') }}"
-                       class="text-sm font-medium transition-colors
-                              {{ request()->routeIs('jobs*') ? 'nav-active' : 'text-gray-600 hover:text-primary' }}">
+                       class="text-sm font-bold transition-colors uppercase tracking-widest
+                              {{ request()->routeIs('jobs*') ? 'nav-active' : 'text-gray-500 hover:text-primary' }}">
                         Jobs
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('about') }}"
-                       class="text-sm font-medium transition-colors
-                              {{ request()->routeIs('about') ? 'nav-active' : 'text-gray-600 hover:text-primary' }}">
+                       class="text-sm font-bold transition-colors uppercase tracking-widest
+                              {{ request()->routeIs('about') ? 'nav-active' : 'text-gray-500 hover:text-primary' }}">
                         About Us
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('contact') }}"
-                       class="text-sm font-medium transition-colors
-                              {{ request()->routeIs('contact') ? 'nav-active' : 'text-gray-600 hover:text-primary' }}">
+                       class="text-sm font-bold transition-colors uppercase tracking-widest
+                              {{ request()->routeIs('contact') ? 'nav-active' : 'text-gray-500 hover:text-primary' }}">
                         Contact Us
                     </a>
                 </li>
@@ -146,13 +143,13 @@
                     </div>
                 @else
                     <a href="{{ route('login') }}"
-                       class="text-sm font-medium text-gray-600 hover:text-primary transition-colors px-3 py-2">
+                       class="text-sm font-medium text-primary hover:text-primary-dark transition-colors px-3 py-2">
                         Login
                     </a>
                     <a href="{{ route('register') }}"
-                       class="text-sm font-semibold bg-primary text-white px-5 py-2 rounded-lg
-                              hover:bg-primary-dark transition-colors">
-                        Register
+                       class="text-sm font-semibold bg-primary text-white px-6 py-2 rounded-full
+                              hover:bg-primary-dark transition-colors shadow-md">
+                        Sign Up
                     </a>
                 @endauth
             </div>
@@ -166,84 +163,77 @@
     @yield('content')
 </main>
 
-{{-- ═══════════════════════════════════════ FOOTER ══════════════════ --}}
-<footer class="bg-gray-900 text-gray-400 pt-16 pb-8 mt-0">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+{{-- ═══════════════════════ FOOTER ══════════════════ --}}
+<footer class="bg-[#f8f9fa] text-gray-600 py-2 mt-20 border-t border-gray-400">
+    <div class="max-w-7xl mx-auto px-6">
 
-            {{-- Branding --}}
-            <div class="lg:col-span-2">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 mb-4">
-                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                        <i class="fas fa-briefcase text-white text-xs"></i>
-                    </div>
-                    <span class="font-bold text-white text-base">Job</span>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
+
+            {{-- Logo --}}
+            <x-application-logo />
+   {{-- Email centre --}}
+            <div class="text-center text-sm md:text-base font-medium">
+                <a href="mailto:carrerHub@gmail.tn" 
+                   class="text-gray-600 hover:text-primary transition-colors">
+                    carrerHub@gmail.tn
                 </a>
-                <p class="text-sm leading-relaxed max-w-xs">
-                    Quis enim pellentesque viverra tellus eget malesuada facilisis.
-                    Congue nibh vivamus aliquet nunc mauris.
-                </p>
             </div>
-
-            {{-- Company --}}
-            <div>
-                <h4 class="text-white font-semibold text-sm mb-4">Company</h4>
-                <ul class="space-y-2.5">
-                    @foreach(['About Us','Our Team','Partners','For Candidates','For Employers'] as $link)
-                        <li>
-                            <a href="#" class="text-sm hover:text-primary transition-colors">{{ $link }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-
-            {{-- Job Categories --}}
-            <div>
-                <h4 class="text-white font-semibold text-sm mb-4">Job Categories</h4>
-                <ul class="space-y-2.5">
-                    @foreach(['Telecommunications','Hotels & Tourism','Construction','Education','Financial Services'] as $cat)
-                        <li>
-                            <a href="{{ route('jobs.index', ['categorie' => $cat]) }}"
-                               class="text-sm hover:text-primary transition-colors">{{ $cat }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-
-            {{-- Newsletter --}}
-            <div>
-                <h4 class="text-white font-semibold text-sm mb-4">Newsletter</h4>
-                <p class="text-sm mb-4">
-                    Eu nunc pretium vitae platea. Non netus elementum vulputate.
-                </p>
-                <div class="flex flex-col gap-2">
-                    <input type="email" placeholder="Email Address"
-                           class="bg-gray-800 text-white text-sm px-4 py-2.5 rounded-lg
-                                  border border-gray-700 focus:outline-none focus:border-primary
-                                  placeholder-gray-500">
-                    <button class="bg-primary text-white text-sm font-semibold px-4 py-2.5
-                                   rounded-lg hover:bg-primary-dark transition-colors">
-                        Subscribe now
-                    </button>
-                </div>
+            {{-- Social Icons --}}
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+                    <i class="fab fa-linkedin"></i>
+                </a>
             </div>
 
         </div>
 
-        {{-- Bottom bar --}}
-        <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row
-                    items-center justify-between gap-3">
-            <p class="text-xs text-gray-500">
-                © Copyright Job Portal. {{ date('Y') }}. Designed by Figma.guru
-            </p>
-            <div class="flex gap-6">
-                <a href="#" class="text-xs text-gray-500 hover:text-primary transition-colors">Privacy Policy</a>
-                <a href="#" class="text-xs text-gray-500 hover:text-primary transition-colors">Terms & Conditions</a>
-            </div>
-        </div>
     </div>
 </footer>
 {{-- ══════════════════════════════════════════════════════════════════ --}}
+
+{{-- Scroll to Top Button --}}
+<button id="backToTop" 
+        onclick="topFunction()"
+        class="fixed bottom-8 right-8 z-50 bg-[#555555] text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg cursor-pointer transition-all duration-300 opacity-0 invisible hover:bg-[#555555] hover:scale-110 active:scale-95 group">
+    <i class="fas fa-arrow-up text-lg group-hover:-translate-y-1 transition-transform"></i>
+</button>
+
+<script>
+    // Get the button
+    const mybutton = document.getElementById("backToTop");
+
+    // When the user scrolls down 100px from the top of the document, show the button
+    window.onscroll = function() {
+        scrollFunction();
+    };
+
+    function scrollFunction() {
+        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+            mybutton.classList.remove("opacity-0", "invisible");
+            mybutton.classList.add("opacity-100", "visible");
+        } else {
+            mybutton.classList.add("opacity-0", "invisible");
+            mybutton.classList.remove("opacity-100", "visible");
+        }
+    }
+
+    // When the user clicks on the button, scroll to the top of the document
+    function topFunction() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+</script>
 
 @yield('scripts')
 </body>

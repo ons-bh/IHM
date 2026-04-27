@@ -4,7 +4,7 @@
 
 @section('auth-content')
 
-<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+<div class="bg-gray-100 rounded-2xl shadow-sm border border-gray-100 p-8">
 
     {{-- Header --}}
     <div class="mb-8">
@@ -47,7 +47,7 @@
                     type="email"
                     name="email"
                     value="{{ old('email') }}"
-                    placeholder="you@example.com"
+                    placeholder="your email address"
                     required
                     autofocus
                     class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl text-sm text-gray-700
@@ -109,7 +109,7 @@
             <div class="w-full border-t border-gray-100"></div>
         </div>
         <div class="relative flex justify-center">
-            <span class="bg-white px-4 text-xs text-gray-400">Don't have an account?</span>
+            <span class="bg-gray-100 px-4 text-xs text-gray-400">Don't have an account?</span>
         </div>
     </div>
 

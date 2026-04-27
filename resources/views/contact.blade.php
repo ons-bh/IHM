@@ -5,18 +5,21 @@
 @section('content')
 
 {{-- ── Hero Banner ── --}}
-<section class="bg-gray-900 py-16 text-center">
-    <h1 class="text-3xl md:text-5xl font-bold text-white">Contact Us</h1>
-    <p class="text-gray-400 mt-4 max-w-lg mx-auto px-4">Have questions? We're here to help you find your dream career.</p>
+<section class="bg-gray-100 py-16 text-center border-b border-gray-200">
+    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 uppercase tracking-widest relative inline-block">
+        Contact Us
+        <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary rounded-full"></span>
+    </h1>
+    <p class="text-gray-500 mt-8 max-w-lg mx-auto px-4">Have questions? We're here to help you find your dream career.</p>
 </section>
 
 {{-- ── Contact Form Section ── --}}
-<section class="py-20 bg-white">
+<section class="py-20 bg-transparent">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
             
             {{-- Left Side: Info --}}
-            <div>
+            <div class="bg-gray-100 p-10 rounded-3xl shadow-sm border border-gray-100">
                 <h2 class="text-3xl font-bold text-gray-900 mb-6">Get in Touch</h2>
                 <p class="text-gray-600 mb-10">
                     Feel free to contact us anytime. We will get back to you as soon as possible.
@@ -56,28 +59,28 @@
             </div>
 
             {{-- Right Side: Form --}}
-            <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100">
+            <div class="bg-gray-100 p-8 rounded-3xl border border-gray-100 shadow-sm">
                 <form action="#" method="POST" class="space-y-6">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">First Name</label>
-                            <input type="text" placeholder="John" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors">
+                            <input type="text" placeholder="John" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors bg-gray-50">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Last Name</label>
-                            <input type="text" placeholder="Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors">
+                            <input type="text" placeholder="Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors bg-gray-50">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1.5">Email Address</label>
-                        <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors">
+                        <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors bg-gray-50">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1.5">Message</label>
-                        <textarea rows="5" placeholder="How can we help you?" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors"></textarea>
+                        <textarea rows="5" placeholder="How can we help you?" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary transition-colors bg-gray-50"></textarea>
                     </div>
 
                     <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20">

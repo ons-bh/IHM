@@ -3,7 +3,7 @@
 @section('title', 'Post a Job — Job Portal')
 
 @section('content')
-<div class="flex min-h-screen bg-gray-50">
+<div class="flex min-h-screen bg-gray-100">
     @include('recruteur.partials.sidebar')
     <main class="flex-1 p-6 lg:p-8">
         

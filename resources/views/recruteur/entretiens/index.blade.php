@@ -3,7 +3,7 @@
 @section('title', 'My Interviews — Job Portal')
 
 @section('content')
-<div class="flex min-h-screen bg-gray-50">
+<div class="flex min-h-screen bg-gray-100">
     @include('recruteur.partials.sidebar')
     <main class="flex-1 p-6 lg:p-8">
         
@@ -58,14 +58,28 @@
                                         {{ $entretien->statut_label }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-right space-x-2">
-                                    <a href="{{ route('recruteur.entretiens.show', $entretien) }}" class="text-primary hover:text-primary-dark text-sm font-medium">View</a>
-                                    <a href="{{ route('recruteur.entretiens.edit', $entretien) }}" class="text-blue-500 hover:text-blue-700 text-sm font-medium">Edit</a>
-                                    <form action="{{ route('recruteur.entretiens.destroy', $entretien) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to cancel this interview?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-500 hover:text-red-700 text-sm font-medium">Cancel</button>
-                                    </form>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="{{ route('recruteur.entretiens.show', $entretien) }}" 
+                                           class="w-9 h-9 flex items-center justify-center bg-blue-50 text-primary rounded-lg hover:bg-primary hover:text-white transition-all"
+                                           title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{{ route('recruteur.entretiens.edit', $entretien) }}" 
+                                           class="w-9 h-9 flex items-center justify-center bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-500 hover:text-white transition-all"
+                                           title="Edit Interview">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('recruteur.entretiens.destroy', $entretien) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to cancel this interview?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" 
+                                                    class="w-9 h-9 flex items-center justify-center bg-red-50 text-red-600 rounded-lg hover:bg-red-500 hover:text-white transition-all"
+                                                    title="Cancel Interview">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
